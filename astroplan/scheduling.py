@@ -142,6 +142,10 @@ class Scorer:
         end = self.schedule.end_time
         times = time_grid_from_range((start, end), time_resolution)
         score_array = np.ones((len(self.blocks), len(times)))
+
+        if not self.blocks:
+            return score_array
+
         for i, block in enumerate(self.blocks):
             # TODO: change the default constraints from None to []
             if block.constraints:
