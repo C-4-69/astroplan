@@ -198,6 +198,23 @@ def test_transitioner(observer_dependent_target):
 default_transitioner = Transitioner(slew_rate=1 * u.deg / u.second)
 
 
+def test_priority_scheduler_empty_blocks():
+    start_time = Time('2016-02-06 03:00:00')
+    end_time = start_time + 18*u.hour
+
+    scheduler = PriorityScheduler(
+        transitioner=default_transitioner,
+        constraints=[],
+        observer=apo,
+        time_resolution=2*u.minute
+    )
+
+    schedule = Schedule(start_time, end_time)
+    scheduler([], schedule)
+
+    assert len(schedule.observing_blocks) == 0
+
+
 def test_priority_scheduler():
     constraints = [AirmassConstraint(3, boolean_constraint=False)]
     blocks = [ObservingBlock(t, 55*u.minute, i) for i, t in enumerate(targets)]
